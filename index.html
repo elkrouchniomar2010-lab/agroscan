@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f7a4d">
+  <title>AgroScan — Gestion agricole intelligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="AgroScan accueil"><span class="brand-mark">A</span><span>AgroScan</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="dashboard"><span>▦</span><b>Tableau de bord</b></button>
+      <button class="nav-item" data-view="fields"><span>⌗</span><b>Mes champs</b></button>
+      <button class="nav-item" data-view="diagnostic"><span>◎</span><b>Diagnostic</b></button>
+      <button class="nav-item" data-view="weather"><span>☀</span><b>Météo</b></button>
+      <button class="nav-item" data-view="calendar"><span>□</span><b>Calendrier</b></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item"><span>⚙</span><b>Paramètres</b></button>
+      <div class="profile"><div class="avatar">OM</div><div><b>Omar Elkrouchni</b><small>Agriculteur</small></div><button aria-label="Menu profil">•••</button></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow">Lundi 1 décembre</p><h1>Bonjour, Omar 👋</h1></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="notifyBtn" aria-label="Notifications">♢<span class="dot"></span></button>
+        <button class="primary-btn" id="scanBtn"><span>＋</span> Nouveau scan</button>
+      </div>
+    </header>
+
+    <section class="content" id="dashboardView">
+      <article class="weather-card">
+        <div class="weather-left"><div class="weather-icon">☀</div><div><p>Météo aujourd'hui</p><h2>24°C</h2><span>Ciel dégagé · Rabat</span></div></div>
+        <div class="weather-stats"><div><small>Humidité</small><b>58%</b></div><div><small>Vent</small><b>12 km/h</b></div><div><small>Pluie</small><b>0%</b></div></div>
+      </article>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon green">▦</div><div><p>Surface totale</p><h3>12.5 <small>ha</small></h3><span class="positive">↑ 2.3% ce mois</span></div></article>
+        <article class="stat-card"><div class="stat-icon amber">♧</div><div><p>Rendement prévu</p><h3>8.2 <small>t/ha</small></h3><span>Estimé cette saison</span></div></article>
+        <article class="stat-card"><div class="stat-icon coral">!</div><div><p>Alertes actives</p><h3>3</h3><span class="negative">2 nécessitent action</span></div></article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel map-panel">
+          <div class="panel-header"><div><p class="eyebrow">Vue d'ensemble</p><h2>Mes champs</h2></div><button class="text-btn">Voir tout →</button></div>
+          <div class="field-map"><div class="field field-a"><span>Nord<br><b>3.2 ha</b></span></div><div class="field field-b"><span>Ouest<br><b>4.1 ha</b></span></div><div class="field field-c"><span>Sud<br><b>2.8 ha</b></span></div><div class="field field-d"><span>Est<br><b>2.4 ha</b></span></div></div>
+        </article>
+
+        <article class="panel tasks-panel">
+          <div class="panel-header"><div><p class="eyebrow">À faire</p><h2>Tâches du jour</h2></div><span class="count">3</span></div>
+          <div class="task-list">
+            <label class="task"><input type="checkbox"><span class="check"></span><div><b>Irrigation champ Nord</b><small>08:30 · 45 min</small></div></label>
+            <label class="task"><input type="checkbox"><span class="check"></span><div><b>Contrôle des cultures</b><small>10:00 · Champ Ouest</small></div></label>
+            <label class="task"><input type="checkbox"><span class="check"></span><div><b>Appliquer fertilisant</b><small>14:30 · Champ Sud</small></div></label>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel crops-panel">
+        <div class="panel-header"><div><p class="eyebrow">Santé des cultures</p><h2>Dernières analyses</h2></div><button class="text-btn">Historique →</button></div>
+        <div class="crop-list">
+          <article class="crop"><div class="crop-image wheat">🌾</div><div class="crop-info"><b>Blé · Champ Nord</b><small>Analysé aujourd'hui</small></div><span class="status good">Sain</span><div class="crop-score"><b>94%</b><small>Confiance</small></div></article>
+          <article class="crop"><div class="crop-image tomato">🍅</div><div class="crop-info"><b>Tomates · Champ Ouest</b><small>Analysé hier</small></div><span class="status warning">À surveiller</span><div class="crop-score"><b>78%</b><small>Confiance</small></div></article>
+        </div>
+      </section>
+    </section>
+
+    <section class="content placeholder-view hidden" id="otherView"><div class="empty-state"><div id="emptyIcon">◎</div><h2 id="emptyTitle">Diagnostic</h2><p id="emptyText">Cette section sera bientôt disponible.</p><button class="primary-btn" id="emptyAction">Lancer un scan</button></div></section>
+  </main>
+
+  <div class="modal" id="scanModal" aria-hidden="true">
+    <div class="modal-card"><button class="modal-close" id="closeModal">×</button><div class="scan-icon">◎</div><h2>Analyser une plante</h2><p>Chargez une photo pour détecter les maladies et obtenir des recommandations.</p><label class="upload-zone"><input type="file" id="fileInput" accept="image/*"><span>＋</span><b>Choisir une photo</b><small>PNG ou JPG, 10 Mo maximum</small></label><button class="primary-btn full" id="analyzeBtn">Lancer l'analyse</button></div>
+  </div>
+  <div class="toast" id="toast">Analyse lancée avec succès</div>
+  <script src="script.js"></script>
+</body>
+</html>
